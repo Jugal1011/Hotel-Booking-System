@@ -20,7 +20,7 @@ public class GlobalResponseHandler implements ResponseBodyAdvice<Object> {
 
     @Override
     public Object beforeBodyWrite(Object body, MethodParameter returnType, MediaType selectedContentType, Class<? extends HttpMessageConverter<?>> selectedConverterType, ServerHttpRequest request, ServerHttpResponse response) {
-        List<String> allowedRoutes = List.of("/v1/api-docs", "/actuator");
+        List<String> allowedRoutes = List.of("/v1/api-docs", "/v3/api-docs", "/swagger-ui", "/actuator");
 
         boolean isAllowed = allowedRoutes
                 .stream()

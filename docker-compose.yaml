@@ -23,7 +23,7 @@ services:
     ports:
       - "8080:8080"
     environment:
-      DB_URL: ${DB_URL:jdbc:postgresql://localhost:5432/hotel_booking}
+      DB_URL: ${DB_URL:-jdbc:postgresql://localhost:5432/hotel_booking}
       DB_USERNAME: ${DB_USERNAME}
       DB_PASSWORD: ${DB_PASSWORD}
       JWT_SECRET_KEY: ${JWT_SECRET_KEY}

@@ -1,3 +1,4 @@
+# syntax=docker/dockerfile:1
 
 # ---- Build stage ----
 FROM eclipse-temurin:21-jdk AS build
@@ -5,10 +6,14 @@ WORKDIR /app
 
 COPY .mvn/ .mvn/
 COPY mvnw pom.xml ./
-RUN chmod +x mvnw && ./mvnw dependency:go-offline -B
+RUN chmod +x mvnw
+
+RUN --mount=type=cache,target=/root/.m2 \
+    ./mvnw dependency:go-offline -B -ntp
 
 COPY src ./src
-RUN ./mvnw clean package -DskipTests -B
+RUN --mount=type=cache,target=/root/.m2 \
+    ./mvnw package -Dmaven.test.skip=true -B -ntp
 
 # ---- Runtime stage ----
 FROM eclipse-temurin:21-jre
